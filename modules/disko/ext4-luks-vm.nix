@@ -99,7 +99,6 @@ in
     };
 
     systemd = {
-      enable = true;
       storePaths = [ initrdUnlockShell ];
       users.root.shell = "${initrdUnlockShell}/bin/initrd-luks-unlock-shell";
 

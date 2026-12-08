@@ -33,10 +33,12 @@ in {
 
   # Keep mDNS on the physical LAN. In particular, do not let Avahi browse or
   # publish on Nomad's bridge and its dynamically-created workload interfaces.
-  services.avahi = {
-    allowInterfaces = [ cfg.publicIf ];
-    ipv4 = true;
-    reflector = false;
+  services.avahi.settings = {
+    server = {
+      allow-interfaces = [ cfg.publicIf ];
+      use-ipv4 = true;
+    };
+    reflector.enable-reflector = false;
   };
 
   # Contain the failure mode where avahi-daemon spins indefinitely, and make

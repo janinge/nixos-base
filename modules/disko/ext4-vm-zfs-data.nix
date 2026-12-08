@@ -172,7 +172,6 @@ in
     };
 
     systemd = {
-      enable = true;
       storePaths = [ initrdUnlockShell ];
       users.root.shell = "${initrdUnlockShell}/bin/initrd-zfs-unlock-shell";
 
